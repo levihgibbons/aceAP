@@ -12,7 +12,20 @@ export interface SimulationProps {
    * a simulation never writes mastery.
    */
   onInteract?: () => void;
+  /**
+   * Called when a timed simulation's clock reaches the end of its run. A
+   * predict-first block uses it to reveal the answer once the run has been
+   * watched. Like onInteract, it never writes mastery.
+   */
+  onRunComplete?: () => void;
 }
 
-export const SIMULATION_IDS = ["derivative-explorer", "firm-behavior-lab", "motion-lab"] as const;
+export const SIMULATION_IDS = [
+  "derivative-explorer",
+  "firm-behavior-lab",
+  "motion-lab",
+  "projectile-lab",
+  "energy-lab",
+  "spring-lab",
+] as const;
 export type SimulationId = (typeof SIMULATION_IDS)[number];

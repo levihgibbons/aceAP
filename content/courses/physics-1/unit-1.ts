@@ -1176,6 +1176,27 @@ The two motions do not affect each other. The only thing they share is **time**:
 Picture two identical balls at the edge of a table. At the same instant one is simply dropped and the other is flicked horizontally off the edge.
 
 Vertically, the two balls are identical: both start with **zero vertical velocity**, from the same height, with the same downward acceleration. So at every instant they are at the same height, and they hit the floor together. The flicked ball also moves sideways, but that horizontal motion has no effect on how fast it falls.` },
+                {
+                  type: "simulation",
+                  simId: "projectile-lab",
+                  title: "Projectile lab: off the edge",
+                  params: { v0: 8, angle: 0, h0: 10 },
+                  predict: {
+                    question: r`Once the ball leaves the ledge, what does its horizontal velocity $v_x$ do?`,
+                    choices: [
+                      { label: r`Stays the same`, sketch: "flat-positive" },
+                      { label: r`Slowly decreases`, sketch: "line-down-positive" },
+                      { label: r`Grows as it falls`, sketch: "line-up" },
+                    ],
+                    answer: 0,
+                    reveal: r`$v_x$ stays the same for the whole flight: nothing pushes the ball sideways, so its horizontal motion is constant velocity, and the ground shadow keeps pace. Only $v_y$ changes, by 9.8 m/s every second, and the side shadow falls exactly like a dropped ball.`,
+                  },
+                  explore: [
+                    r`Set the launch speed to 0: the ball drops straight down. Then speed it up and watch the time in the air: it does not change.`,
+                    r`Double the launch speed: the ball lands twice as far away, in the same time.`,
+                    r`Raise the ledge: more time in the air, so more distance at the same speed.`,
+                  ],
+                },
                 { type: "check", questionId: Q("ph-1"), lead: "Predict before you calculate anything." },
                 { type: "callout", tone: "warning", title: "The horizontal velocity does not run out", md: r`Cartoon characters run off a cliff, hang in the air, then drop straight down. Real projectiles do not. With no air resistance there is nothing to slow the sideways motion, so a projectile keeps the same horizontal velocity all the way to the ground. A parcel released from a plane flying at constant velocity stays directly below the plane as it falls, because both keep the same horizontal velocity.` },
                 {
@@ -1232,6 +1253,27 @@ On the way up the ball slows vertically; at $t = 2\,\text{s}$ it reaches the top
 - the **vertical velocity is zero**: that is what "stopped rising" means;
 - the **horizontal velocity is not zero**: it is still $v_{0x}$, so the ball is moving sideways at its slowest speed of the flight;
 - the **acceleration is not zero**: it is $9.8\,\text{m/s}^2$ downward, as at every other point. Gravity does not switch off at the top; it is what turns the motion from rising to falling.` },
+                {
+                  type: "simulation",
+                  simId: "projectile-lab",
+                  title: "Projectile lab: launched at an angle",
+                  params: { v0: 20, angle: 50, h0: 0 },
+                  predict: {
+                    question: r`Which graph shows the vertical velocity $v_y$ during the flight?`,
+                    choices: [
+                      { label: r`A straight line down, through zero`, sketch: "line-down" },
+                      { label: r`Up to a peak, then back down`, sketch: "hump" },
+                      { label: r`Stays the same`, sketch: "flat-positive" },
+                    ],
+                    answer: 0,
+                    reveal: r`$v_y$ drops by 9.8 m/s every second, a straight line with slope $-g$. It passes through zero at the top and keeps going negative on the way down. At the top the ball is still moving: $v_x$ never changed, so the velocity there is purely horizontal.`,
+                  },
+                  explore: [
+                    r`Try 30° and then 60° at the same speed: over level ground they land in the same place.`,
+                    r`Find the angle that sends the ball farthest over level ground.`,
+                    r`Raise the launch height: the path is no longer symmetric, and the trip down takes longer than the trip up.`,
+                  ],
+                },
                 { type: "check", questionId: Q("pa-1"), lead: "Velocity, components and acceleration at the peak." },
                 {
                   type: "worked_example",

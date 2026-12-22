@@ -319,6 +319,27 @@ A cycle has four equal quarters. Starting from rest at $x = +A$:
 
 Each quarter takes the same time, and in each quarter the object covers a distance $A$.` },
                 {
+                  type: "simulation",
+                  simId: "spring-lab",
+                  title: "Spring lab: one cycle at a time",
+                  params: { A: 0.2, m: 1, k: 40 },
+                  predict: {
+                    question: r`Which graph shows the block's velocity $v$ after it is let go?`,
+                    choices: [
+                      { label: r`Starts at its largest value`, sketch: "cos" },
+                      { label: r`Starts at zero, goes negative first`, sketch: "negative-sin" },
+                      { label: r`Starts at zero, goes positive first`, sketch: "sin" },
+                    ],
+                    answer: 1,
+                    reveal: r`The block starts at rest, so $v = 0$. The spring pulls it back toward $x = 0$, the negative direction, so $v$ goes negative and is largest as the block passes equilibrium. Line the graphs up: at the turning points $v$ is zero and $a$ is largest, always pointing back toward the middle.`,
+                  },
+                  explore: [
+                    r`Pause at each quarter-cycle and read $x$, $v$ and $a$ off the graphs.`,
+                    r`Compare the $x$ and $a$ graphs: one is always the upside-down copy of the other, because $a = -(k/m)x$.`,
+                    r`Change the amplitude: the period $T$ in the readout does not change.`,
+                  ],
+                },
+                {
                   type: "worked_example",
                   title: "A mass bouncing on a spring",
                   problem: r`A mass on a vertical spring bounces between $35\,\text{cm}$ and $47\,\text{cm}$ above a bench. It takes $0.30\,\text{s}$ to go from its lowest point to its highest point. Find (a) the equilibrium height, (b) the amplitude, (c) the distance it travels in one cycle and (d) the time for one cycle.`,
@@ -422,6 +443,26 @@ Because $m$ and $k$ sit inside a square root, the period changes by the **square
 | mass $\times 2$ | $T \times \sqrt2 \approx 1.41$ |
 | $k \times 9$ | $T \div 3$ |
 | mass $\times 2$ **and** $k \times 2$ | $T$ unchanged |` },
+                {
+                  type: "simulation",
+                  simId: "spring-lab",
+                  title: "Spring lab: what sets the period?",
+                  params: { A: 0.2, m: 1, k: 40 },
+                  predict: {
+                    question: r`If the mass is made four times larger, the period becomes…`,
+                    choices: [
+                      { label: r`4 times longer` },
+                      { label: r`2 times longer` },
+                      { label: r`The same` },
+                    ],
+                    answer: 1,
+                    reveal: r`Twice as long. $T = 2\pi\sqrt{m/k}$, so four times the mass multiplies the period by $\sqrt{4} = 2$. Check it: note $T$ at 1 kg, then set the mass to 4 kg.`,
+                  },
+                  explore: [
+                    r`Make the spring four times stiffer: the period halves.`,
+                    r`Change the amplitude: the period stays the same.`,
+                  ],
+                },
                 { type: "callout", tone: "warning", title: "Don't drop the square root", md: r`"Four times the mass, four times the period" is the classic error. The period goes as $\sqrt m$, so four times the mass gives only twice the period. To halve a period you need a quarter of the mass, or a spring four times as stiff.` },
                 { type: "check", questionId: Q("sp-2"), lead: "Scaling with mass." },
                 { type: "callout", tone: "info", title: "Vertical springs", md: r`Hang the same mass from the same spring vertically and gravity stretches the spring to a new equilibrium position, where $kx_0 = mg$. The mass oscillates about that lower point with exactly the same period, $2\pi\sqrt{m/k}$. The stretch $x_0$ is a handy way to measure $k$: $k = mg/x_0$.` },
@@ -638,6 +679,26 @@ Released from rest at $x = +A$ with total energy $E$:
 | $x = -A$ | $E$ | $0$ | $E$ |
 
 The bars change, but they always add to the same height.` },
+                {
+                  type: "simulation",
+                  simId: "spring-lab",
+                  title: "Spring lab: energy sloshing back and forth",
+                  params: { A: 0.2, m: 1, k: 40 },
+                  predict: {
+                    question: r`Where is the block's kinetic energy largest?`,
+                    choices: [
+                      { label: r`At the turning points, $x = \pm A$` },
+                      { label: r`At equilibrium, $x = 0$` },
+                      { label: r`The same everywhere` },
+                    ],
+                    answer: 1,
+                    reveal: r`At equilibrium. The spring's energy $\tfrac{1}{2}kx^2$ is zero there, so all the energy is kinetic. At the turning points the block stops and all of it is stored in the spring. The total bar never moves.`,
+                  },
+                  explore: [
+                    r`Double the amplitude: the total energy becomes four times larger, because $U_s = \tfrac{1}{2}kx^2$.`,
+                    r`Change the mass: the total energy stays the same, but the block moves more slowly.`,
+                  ],
+                },
                 { type: "check", questionId: Q("ee-1"), lead: "At a turning point." },
                 { type: "callout", tone: "warning", title: "The total does not peak anywhere", md: r`Kinetic energy is greatest at equilibrium; potential energy is greatest at the turning points. The **total** is greatest nowhere in particular: it is the same everywhere. If you ever find both forms at a maximum at the same point, or the total changing, check your reasoning.` },
                 { type: "text", md: r`## The pendulum version

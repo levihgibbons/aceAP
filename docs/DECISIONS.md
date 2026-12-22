@@ -109,3 +109,22 @@ in-process mock platform. Connection status stays "not configured" /
 is "synced" only after a 2xx from the platform.
 **Why.** No Canvas sandbox credentials are available; the integration must not
 pretend to be live. See CANVAS_INTEGRATION.md.
+
+## ADR-013 — Predict first, and three more physics simulations
+**Decision.** A `simulation` lesson block may carry a `predict` field: a
+question, two to four choices (each optionally drawn as a small graph sketch)
+and a reveal. The student picks first; the reveal shows once they have both
+picked and watched the run to the end (`onRunComplete` from the simulation's
+clock). Predictions are kept in the component only: not graded, not stored,
+not written to mastery, consistent with ADR-010. Three original timed labs
+join the registry, each built on a framework-free, tested model module:
+Projectile Lab (`projectile.ts`), Energy Lab (`energy.ts`, a cart in a bowl
+with friction as μmg·cos θ, which ignores the track's curvature as AP problems
+do) and Spring Lab (`oscillation.ts`). They share one clock
+(`components/simulations/clock.tsx`: play, pause, reset, slow motion, a time
+slider, and step buttons under reduced motion).
+**Why.** Committing to a prediction before watching is what turns a
+simulation into a test of the student's own idea; the reveal is where a
+misconception meets the evidence. Contributed from Omaphysics
+(github.com/seawolf-seno/omaphysics), an Omarchy desktop plugin built on
+AceAP's content, where the same labs and texts were first used.
