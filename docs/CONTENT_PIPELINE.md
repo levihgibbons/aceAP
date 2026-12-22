@@ -12,8 +12,9 @@ file), using `defineCourse()` from `src/modules/content/schema.ts`:
 - **Misconceptions** — id, skill, title, description, remediation.
 - **Units → topics → objectives / lessons** — lessons are ordered blocks:
   `text`, `callout`, `definition`, `formula`, `worked_example` (step reveal),
-  `check` (embedded question), `simulation`, `note_prompt`, `tutor_prompt`,
-  `summary`, `image`.
+  `check` (embedded question), `simulation` (optionally with a `predict`
+  question the student answers before running it; see ADR-013),
+  `note_prompt`, `tutor_prompt`, `summary`, `image`.
 - **Questions** — `multiple_choice`, `multi_select`, `numeric`, `expression`,
   `ordering`, `matching`, `short_response` (teacher rubric), each with skills,
   difficulty 1–5, problem pattern, hints, worked solution, optional simulation

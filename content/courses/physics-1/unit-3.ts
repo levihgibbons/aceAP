@@ -577,6 +577,27 @@ Forces that do no work, such as a normal force on an object moving along a frict
                 { type: "callout", tone: "warning", title: "Mass and path shape don't matter (here)", md: r`Notice that $m$ cancelled and the shape of the track never appeared. On frictionless tracks, a heavy cart and a light cart released from the same height reach the bottom at the **same speed**, and a steep, a gentle and a looping track all give the same final speed (though they take different times).
 
 This is special to energy that comes from gravity, because $U_g = mgh$ is itself proportional to the mass. A spring's energy, $\tfrac12 kx^2$, does not depend on the mass it launches, so a heavier block launched by the same spring moves **more slowly**.` },
+                {
+                  type: "simulation",
+                  simId: "energy-lab",
+                  title: "Energy lab: a cart in a frictionless bowl",
+                  params: { h: 4, m: 2, mu: 0 },
+                  predict: {
+                    question: r`Which graph shows the cart's kinetic energy $K$ as it rolls down, across the bottom and up the other side?`,
+                    choices: [
+                      { label: r`Rises, peaks at the bottom, falls`, sketch: "hump" },
+                      { label: r`Keeps rising`, sketch: "line-up" },
+                      { label: r`Stays the same`, sketch: "flat-positive" },
+                    ],
+                    answer: 0,
+                    reveal: r`$K$ grows exactly as fast as $U_g$ shrinks, peaks at the bottom where $U_g = 0$, then turns back into potential energy on the far side. The total bar never changes, so the cart climbs back to the same 4 m it started from.`,
+                  },
+                  explore: [
+                    r`Change the mass: every bar grows or shrinks, but the cart moves exactly the same way. That is the $m$ that cancelled.`,
+                    r`Release it from 1 m and then from 4 m, and compare the speed at the bottom: four times the height gives twice the speed, because $v = \sqrt{2gh}$.`,
+                    r`Add a little friction and watch where the missing mechanical energy goes.`,
+                  ],
+                },
                 { type: "check", questionId: Q("cons-2"), lead: "Write the energy equation and watch the mass." },
                 {
                   type: "worked_example",
@@ -624,6 +645,26 @@ $$K_i + U_i + W_{\text{ext}} = K_f + U_f + \Delta E_{\text{int}}$$
 - $\Delta E_{\text{int}}$: mechanical energy converted to internal energy by friction or air resistance inside the system.
 
 Conservation of mechanical energy is just the special case where both are zero.` },
+                {
+                  type: "simulation",
+                  simId: "energy-lab",
+                  title: "Energy lab: the same bowl, with friction",
+                  params: { h: 4, m: 2, mu: 0.1 },
+                  predict: {
+                    question: r`As the cart rocks back and forth, what happens to its mechanical energy $K + U_g$ (the dashed line)?`,
+                    choices: [
+                      { label: r`Stays the same`, sketch: "flat-positive" },
+                      { label: r`Shrinks, a little each trip`, sketch: "decay" },
+                      { label: r`Rises and falls with the swing`, sketch: "hump" },
+                    ],
+                    answer: 1,
+                    reveal: r`$K + U_g$ shrinks on every trip, so the cart never gets back to 4 m. The thermal bar grows by exactly what is missing: the total, counting thermal energy, never changes. Friction converts energy; it does not destroy it.`,
+                  },
+                  explore: [
+                    r`Raise the friction: the cart settles at the bottom sooner, and all the energy ends up thermal.`,
+                    r`Set friction to 0 and compare the dashed line with the solid total line.`,
+                  ],
+                },
                 {
                   type: "worked_example",
                   title: "A real playground slide",
