@@ -45,6 +45,18 @@ export const SIMULATIONS: Record<
     name: "Motion Lab",
     Component: dynamic(() => import("./MotionLab"), { ssr: false, loading }),
   },
+  "projectile-lab": {
+    name: "Projectile Lab",
+    Component: dynamic(() => import("./ProjectileLab"), { ssr: false, loading }),
+  },
+  "energy-lab": {
+    name: "Energy Lab",
+    Component: dynamic(() => import("./EnergyLab"), { ssr: false, loading }),
+  },
+  "spring-lab": {
+    name: "Spring Lab",
+    Component: dynamic(() => import("./SpringLab"), { ssr: false, loading }),
+  },
 };
 
 export function isSimulationId(id: string): id is SimulationId {
