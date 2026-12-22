@@ -40,6 +40,10 @@ import {
   velocityRange,
   type MotionParams,
 } from "@/modules/simulations/kinematics";
+import { G, flight, projectileAt } from "@/modules/simulations/projectile";
+import { TRACK_HEIGHT, cartAt, cartRun, releaseX, trackY } from "@/modules/simulations/energy";
+import { oscillator, springAt } from "@/modules/simulations/oscillation";
+import { SKETCH_SHAPES, sketchY } from "@/modules/simulations/sketches";
 
 /* ── Calculus ─────────────────────────────────────────────────────────────── */
 
@@ -511,5 +515,143 @@ describe("kinematics: constant acceleration", () => {
     }
     expect(positionRange(8)).toEqual([0, 8]);
     expect(velocityRange(8)).toEqual([-4, 4]);
+  });
+});
+
+/* ── Projectile ───────────────────────────────────────────────────────────── */
+
+describe("projectile: launches from the ground", () => {
+  it("matches the textbook range, peak and time to the top", () => {
+    const f = flight({ v0: 20, angle: 50, h0: 0 });
+    const th = (50 * Math.PI) / 180;
+    expect(f.range).toBeCloseTo((400 * Math.sin(2 * th)) / G, 9);
+    expect(f.maxHeight).toBeCloseTo((400 * Math.sin(th) ** 2) / (2 * G), 9);
+    expect(f.tTop).toBeCloseTo((20 * Math.sin(th)) / G, 9);
+    expect(f.tFlight).toBeCloseTo(2 * f.tTop, 9);
+  });
+
+  it("lands 30° and 60° launches at the same place", () => {
+    expect(flight({ v0: 15, angle: 30, h0: 0 }).range).toBeCloseTo(flight({ v0: 15, angle: 60, h0: 0 }).range, 9);
+  });
+
+  it("keeps vx constant while vy falls by g every second", () => {
+    const f = flight({ v0: 20, angle: 50, h0: 0 });
+    const a = projectileAt(f, 0.4);
+    const b = projectileAt(f, 1.4);
+    expect(b.vx).toBe(a.vx);
+    expect(a.vy - b.vy).toBeCloseTo(G, 12);
+    expect(projectileAt(f, f.tTop).vy).toBeCloseTo(0, 12);
+    expect(projectileAt(f, f.tFlight).y).toBeCloseTo(0, 9);
+  });
+});
+
+describe("projectile: launched sideways off a ledge", () => {
+  it("falls as if dropped, whatever the sideways speed", () => {
+    const slow = flight({ v0: 2, angle: 0, h0: 10 });
+    const fast = flight({ v0: 8, angle: 0, h0: 10 });
+    expect(slow.tFlight).toBeCloseTo(Math.sqrt((2 * 10) / G), 12);
+    expect(fast.tFlight).toBeCloseTo(slow.tFlight, 12);
+    expect(fast.range).toBeCloseTo(8 * fast.tFlight, 12);
+    expect(fast.tTop).toBe(0);
+    expect(fast.maxHeight).toBe(10);
+  });
+});
+
+/* ── Energy ───────────────────────────────────────────────────────────────── */
+
+describe("energy: cart in a frictionless bowl", () => {
+  const run = cartRun({ h: 4, m: 2, mu: 0 }, 10);
+  const e0 = 2 * G * 4;
+
+  it("starts at rest at the release height on the track", () => {
+    expect(trackY(releaseX(4))).toBeCloseTo(4, 9);
+    expect(run[0].k).toBe(0);
+    expect(run[0].u).toBeCloseTo(e0, 9);
+  });
+
+  it("keeps K + U constant to within 0.2%", () => {
+    for (const s of run) expect(Math.abs(s.total - e0) / e0).toBeLessThan(0.002);
+    for (const s of run) expect(s.thermal).toBe(0);
+  });
+
+  it("reaches √(2gh) at the bottom and climbs back to its starting height", () => {
+    const fastest = Math.max(...run.map((s) => s.speed));
+    expect(fastest).toBeCloseTo(Math.sqrt(2 * G * 4), 1);
+    const highRight = Math.max(...run.filter((s) => s.x > 5).map((s) => s.y));
+    expect(highRight).toBeCloseTo(4, 1);
+  });
+
+  it("moves the same way for any mass; only the energies scale", () => {
+    const heavy = cartRun({ h: 4, m: 5, mu: 0 }, 10);
+    for (const t of [0.5, 1.7, 4.2]) {
+      expect(cartAt(heavy, t).x).toBeCloseTo(cartAt(run, t).x, 9);
+      expect(cartAt(heavy, t).k).toBeCloseTo(2.5 * cartAt(run, t).k, 6);
+    }
+  });
+
+  it("never starts above the rim", () => {
+    expect(trackY(releaseX(TRACK_HEIGHT + 3))).toBeCloseTo(TRACK_HEIGHT, 9);
+  });
+});
+
+describe("energy: cart with friction", () => {
+  const run = cartRun({ h: 4, m: 2, mu: 0.1 }, 14);
+  const e0 = 2 * G * 4;
+
+  it("keeps the total, counting thermal energy, within 0.3%", () => {
+    for (const s of run) expect(Math.abs(s.total - e0) / e0).toBeLessThan(0.003);
+  });
+
+  it("never gains mechanical energy, and turns it into thermal energy", () => {
+    for (let i = 1; i < run.length; i++) expect(run[i].mechanical).toBeLessThanOrEqual(run[i - 1].mechanical + 1e-9);
+    expect(run.at(-1)!.thermal).toBeGreaterThan(0.3 * e0);
+  });
+});
+
+/* ── Oscillation ──────────────────────────────────────────────────────────── */
+
+describe("oscillation: mass on a spring", () => {
+  const o = oscillator({ A: 0.2, m: 1, k: 40 });
+
+  it("has period 2π√(m/k); four times the mass doubles it", () => {
+    expect(o.period).toBeCloseTo(2 * Math.PI * Math.sqrt(1 / 40), 12);
+    expect(oscillator({ A: 0.2, m: 4, k: 40 }).period).toBeCloseTo(2 * o.period, 12);
+    expect(oscillator({ A: 0.5, m: 1, k: 40 }).period).toBe(o.period);
+  });
+
+  it("starts at +A at rest, passes equilibrium at a quarter period moving negative", () => {
+    expect(springAt(o, 0).x).toBe(0.2);
+    expect(springAt(o, 0).v).toBeCloseTo(0, 12);
+    const q = springAt(o, o.period / 4);
+    expect(q.x).toBeCloseTo(0, 12);
+    expect(q.v).toBeCloseTo(-0.2 * o.omega, 12);
+    expect(springAt(o, 0.3).a).toBeCloseTo(-40 * springAt(o, 0.3).x, 9);
+  });
+
+  it("keeps K + ½kx² equal to ½kA² at every moment", () => {
+    for (let t = 0; t < 2 * o.period; t += 0.037) {
+      const s = springAt(o, t);
+      expect(s.kinetic + s.elastic).toBeCloseTo(o.energy, 12);
+    }
+  });
+});
+
+/* ── Predict-first sketches ───────────────────────────────────────────────── */
+
+describe("sketches", () => {
+  it("stay inside the sketch box for every shape", () => {
+    for (const shape of SKETCH_SHAPES) {
+      for (let u = 0; u <= 1.0001; u += 0.01) {
+        const y = sketchY(shape, u);
+        expect(Number.isFinite(y), shape).toBe(true);
+        expect(Math.abs(y), shape).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it("start where the motion starts: cos at its top, sin at zero", () => {
+    expect(sketchY("cos", 0)).toBeCloseTo(0.8, 12);
+    expect(sketchY("negative-sin", 0)).toBeCloseTo(0, 12);
+    expect(sketchY("negative-sin", 0.25)).toBeCloseTo(-0.8, 12);
   });
 });
