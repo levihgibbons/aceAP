@@ -7,6 +7,7 @@
  * renderer (components/lesson, components/questions) and, for questions, a
  * grader (modules/assessments/grading.ts).
  */
+import { SKETCH_SHAPES } from "@/modules/simulations/sketches";
 import { z } from "zod";
 
 // ───────────────────────────── Question bodies ──────────────────────────────
@@ -169,6 +170,19 @@ export const lessonBlockSchema = z.discriminatedUnion("type", [
     title: z.string().optional(),
     /** Things to try — exploration prompts, not graded. */
     explore: z.array(z.string()).optional(),
+    /**
+     * Predict first: the student commits to an answer (often a graph shape)
+     * before running the simulation; the reveal shows once the run has been
+     * watched to the end. Not graded and never written to mastery.
+     */
+    predict: z
+      .object({
+        question: z.string(),
+        choices: z.array(z.object({ label: z.string(), sketch: z.enum(SKETCH_SHAPES).optional() })).min(2).max(4),
+        answer: z.number().int().min(0),
+        reveal: z.string(),
+      })
+      .optional(),
   }),
   z.object({
     type: z.literal("note_prompt"),

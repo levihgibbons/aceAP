@@ -260,6 +260,12 @@ export function validateCourseContent(input: CourseContentInput, options: { minQ
           if (b.type === "worked_example") texts.push(b.problem, b.answer ?? "", ...b.steps.map((s) => s.md));
           if (b.type === "summary") texts.push(...b.points);
           if (b.type === "simulation") texts.push(...(b.explore ?? []));
+          if (b.type === "simulation" && b.predict) {
+            const p = b.predict;
+            if (p.answer >= p.choices.length) err(where, `predict answer ${p.answer} is not one of its ${p.choices.length} choices`);
+            if (p.choices.some((c) => c.sketch) && !p.choices.every((c) => c.sketch)) err(where, "predict choices need a sketch on every choice or on none");
+            texts.push(p.question, p.reveal, ...p.choices.map((c) => c.label));
+          }
           for (const t2 of texts) {
             for (const e of latexErrors(t2)) err(where, e);
             latexChecked += 1;

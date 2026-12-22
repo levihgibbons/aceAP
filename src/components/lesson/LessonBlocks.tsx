@@ -12,6 +12,7 @@ import type { QuestionAttemptContext, QuestionState, StudentQuestion } from "@/c
 import { cn } from "@/lib/cn";
 import type { LessonBlock } from "@/modules/content/schema";
 import { NotePrompt } from "./NotePrompt";
+import { PredictFirst } from "./PredictFirst";
 import { SimulationEmbed } from "./SimulationEmbed";
 import { TutorPromptChips } from "./TutorPromptChips";
 import { WorkedExample } from "./WorkedExample";
@@ -124,7 +125,19 @@ function Block({ block, lessonId, checks, noteTags, checkLabel }: { block: Lesso
             {block.title ? <h2 className="mt-1 font-display text-[1.0625rem] font-semibold text-ink">{block.title}</h2> : null}
           </div>
           <div className="px-3 py-4 sm:px-6">
-            <SimulationEmbed simId={block.simId} params={block.params} lessonId={lessonId} />
+            {block.predict ? (
+              <PredictFirst
+                simId={block.simId}
+                params={block.params}
+                lessonId={lessonId}
+                question={<InlineMarkdown>{block.predict.question}</InlineMarkdown>}
+                choices={block.predict.choices.map((c) => ({ label: <InlineMarkdown>{c.label}</InlineMarkdown>, sketch: c.sketch }))}
+                answer={block.predict.answer}
+                reveal={<Markdown compact>{block.predict.reveal}</Markdown>}
+              />
+            ) : (
+              <SimulationEmbed simId={block.simId} params={block.params} lessonId={lessonId} />
+            )}
           </div>
           {block.explore?.length ? (
             <div className="px-5 pb-5 sm:px-6">
@@ -146,7 +159,7 @@ function Block({ block, lessonId, checks, noteTags, checkLabel }: { block: Lesso
           ) : null}
           <p className="flex items-start gap-1.5 rounded-b-card border-t border-line bg-surface-2 px-5 py-3 text-xs text-muted sm:px-6">
             <Info aria-hidden="true" className="mt-px size-3.5 shrink-0" />
-            Exploring doesn&apos;t change your mastery — the questions do.
+            {block.predict ? "Predictions and exploring don't change your mastery — the questions do." : "Exploring doesn't change your mastery — the questions do."}
           </p>
         </section>
       );
